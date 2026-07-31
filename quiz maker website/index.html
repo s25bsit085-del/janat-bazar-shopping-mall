@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pastpaper Quiz Maker — Turn any document into a quiz</title>
+
+<!-- Fonts: serif display for a textbook feel, sans for UI, mono for numbers -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+
+<!-- PDF parsing (client-side only, runs entirely in the browser) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<!-- DOCX parsing (client-side only, runs entirely in the browser) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+
+<!-- Decorative highlighter sweep used behind the header -->
+<div class="ink-wash" aria-hidden="true"></div>
+
+<div class="page">
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✎</span>
+      <span class="brand-name">Pastpaper Quiz Maker</span>
+    </div>
+    <p class="tagline">Drop in a document. Get a quiz back.</p>
+  </header>
+
+  <main class="dashboard">
+
+    <!-- ============ 1. UPLOAD SECTION ============ -->
+    <section class="panel upload-panel" id="uploadPanel" aria-label="Upload document">
+      <div class="panel-label"><span class="tab">Step 1</span> Feed it a document</div>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload a file, or press Enter to browse">
+        <svg class="dropzone-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 6 L32 40 M20 20 L32 6 L44 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 44 V52 A4 4 0 0 0 14 56 H50 A4 4 0 0 0 54 52 V44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="dropzone-title">Drag &amp; drop a file here</p>
+        <p class="dropzone-sub">or click to browse — .txt, .pdf, .docx</p>
+        <input type="file" id="fileInput" accept=".txt,.pdf,.docx" hidden />
+      </div>
+
+      <div class="file-chip" id="fileChip" hidden>
+        <span class="file-chip-icon" aria-hidden="true">📄</span>
+        <span class="file-chip-name" id="fileChipName"></span>
+        <span class="file-chip-size" id="fileChipSize"></span>
+      </div>
+
+      <p class="upload-error" id="uploadError" hidden></p>
+
+      <div class="upload-actions">
+        <label class="option-row">
+          <span>Questions to generate</span>
+          <select id="questionCount">
+            <option value="5">5</option>
+            <option value="8" selected>8</option>
+            <option value="12">12</option>
+            <option value="20">20</option>
+          </select>
+        </label>
+        <label class="option-row">
+          <span>Mode</span>
+          <div class="toggle-group" role="radiogroup" aria-label="Quiz mode">
+            <button type="button" class="toggle-btn is-active" data-mode="mcq" id="modeMcqBtn">Multiple choice</button>
+            <button type="button" class="toggle-btn" data-mode="tf" id="modeTfBtn">True / False</button>
+          </div>
+        </label>
+        <button class="btn btn-primary" id="generateBtn" disabled>Generate quiz</button>
+      </div>
+    </section>
+
+    <!-- ============ LOADING STATE ============ -->
+    <section class="panel loading-panel" id="loadingPanel" hidden aria-label="Processing document">
+      <div class="highlighter-sweep" aria-hidden="true"><span></span></div>
+      <p class="loading-text" id="loadingText">Reading your document…</p>
+    </section>
+
+    <!-- ============ 2. QUIZ SECTION ============ -->
+    <section class="panel quiz-panel" id="quizPanel" hidden aria-label="Quiz">
+      <div class="quiz-toolbar">
+        <div class="panel-label"><span class="tab">Step 2</span> Answer up</div>
+        <div class="quiz-meta">
+          <span class="timer" id="timerDisplay">10:00</span>
+          <button class="btn btn-ghost" id="shuffleBtn" title="Shuffle question &amp; option order">Shuffle</button>
+          <button class="btn btn-ghost" id="resetBtn">Start over</button>
+        </div>
+      </div>
+
+      <p class="quiz-subtitle" id="quizSubtitle"></p>
+
+      <form id="quizForm" class="quiz-list"></form>
+
+      <div class="quiz-footer">
+        <button class="btn btn-primary" id="submitBtn">Submit quiz</button>
+      </div>
+    </section>
+
+    <!-- ============ 3. RESULTS SECTION ============ -->
+    <section class="panel results-panel" id="resultsPanel" hidden aria-label="Results">
+      <div class="panel-label"><span class="tab">Step 3</span> The verdict</div>
+
+      <div class="score-card">
+        <div class="score-number">
+          <span id="scorePercent">0%</span>
+        </div>
+        <div class="score-details">
+          <p id="scoreFraction">0 of 0 correct</p>
+          <p class="score-praise" id="scorePraise"></p>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn btn-ghost" id="downloadTxtBtn">Download as text</button>
+        <button class="btn btn-ghost" id="downloadPdfBtn">Print / save as PDF</button>
+        <button class="btn btn-primary" id="tryAgainBtn">Upload a new file</button>
+      </div>
+
+      <h3 class="review-heading">Review</h3>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Everything happens in your browser — nothing you upload ever leaves this tab.</p>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
