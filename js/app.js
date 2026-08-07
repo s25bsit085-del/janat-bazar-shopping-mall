@@ -71,7 +71,7 @@
   const ALL_PRICES = SHOP_DATA.map(s=>s.amount);
   const MIN_PRICE = Math.min(...ALL_PRICES);
   const MAX_PRICE = Math.max(...ALL_PRICES);
-  const FLOOR_COUNT = Object.keys(FLOOR_META).length;
+  const FLOOR_COUNT = Object.keys(FLOOR_META).filter(code => !['LG','MZ'].includes(code)).length;
 
   const elTotalShops = document.getElementById("statTotalShops");
   if(elTotalShops) elTotalShops.dataset.counter = TOTAL_SHOPS;
@@ -317,9 +317,11 @@
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923352183436?text=${encodeURIComponent("Assalam-o-Alaikum, I'm interested in Shop "+s.shopNo+" ("+meta.label+", "+s.area+" sqft, "+fmtPKR(s.amount)+") at Jannat Bazar Shopping Mall. Please share more details.")}">WhatsApp Salman Baloch</a>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923220113145?text=${encodeURIComponent("Assalam-o-Alaikum, I'm interested in Shop "+s.shopNo+" ("+meta.label+", "+s.area+" sqft, "+fmtPKR(s.amount)+") at Jannat Bazar Shopping Mall. Please share more details.")}">WhatsApp Yar Muhammad</a>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923340121407?text=${encodeURIComponent("Assalam-o-Alaikum, I'm interested in Shop "+s.shopNo+" ("+meta.label+", "+s.area+" sqft, "+fmtPKR(s.amount)+") at Jannat Bazar Shopping Mall. Please share more details.")}">WhatsApp Salaam Baloch</a>
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923262376675?text=${encodeURIComponent("Assalam-o-Alaikum, I'm interested in Shop "+s.shopNo+" ("+meta.label+", "+s.area+" sqft, "+fmtPKR(s.amount)+") at Jannat Bazar Shopping Mall. Please share more details.")}">WhatsApp Meer Balach</a>
           <a class="btn btn-outline" href="tel:+923352183436">Call Salman Baloch</a>
           <a class="btn btn-outline" href="tel:+923220113145">Call Yar Muhammad</a>
           <a class="btn btn-outline" href="tel:+923340121407">Call Salaam Baloch</a>
+          <a class="btn btn-outline" href="tel:+923262376675">Call Meer Balach</a>
         </div>
       </div>`;
     modalOverlay.classList.add("open");
