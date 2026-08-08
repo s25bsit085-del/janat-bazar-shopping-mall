@@ -71,7 +71,7 @@
   const ALL_PRICES = SHOP_DATA.map(s=>s.amount);
   const MIN_PRICE = Math.min(...ALL_PRICES);
   const MAX_PRICE = Math.max(...ALL_PRICES);
-  const FLOOR_COUNT = Object.keys(FLOOR_META).filter(code => !['LG','MZ'].includes(code)).length;
+  const FLOOR_COUNT = 5; // display 5 retail floors in live overview
 
   const elTotalShops = document.getElementById("statTotalShops");
   if(elTotalShops) elTotalShops.dataset.counter = TOTAL_SHOPS;
@@ -231,7 +231,8 @@
         <div class="sc-price">
           <div class="amount">${fmtPKR(s.amount)}</div>
           <div class="rate">${fmtNum(s.rate)} / sqft</div>
-        </div>`;
+        </div>
+        <div class="shop-note">Pay 30% at booking time and the shop will be confirmed.</div>`;
       card.addEventListener("click", ()=> openModal(s));
       shopGrid.appendChild(card);
     });
@@ -414,5 +415,16 @@
   document.getElementById("footerYear").textContent = new Date().getFullYear();
   applyFilters();
   runCalc();
+
+  document.addEventListener("click", (e)=>{
+    const btn = e.target.closest(".hero-note-toggle");
+    if(!btn) return;
+    const box = btn.closest(".hero-note-box");
+    if(!box) return;
+    const extra = box.querySelector(".hero-note-extra");
+    if(!extra) return;
+    const isOpen = extra.classList.toggle("open");
+    btn.textContent = isOpen ? "Hide details" : "Why 30%?";
+  });
 
 })();

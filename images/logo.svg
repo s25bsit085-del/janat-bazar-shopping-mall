@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">Jannat Bazar icon logo</title>
+  <desc id="desc">Stylized JB monogram for Jannat Bazar Shopping Mall</desc>
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c69a3e"/>
+      <stop offset="100%" stop-color="#f7d17a"/>
+    </linearGradient>
+    <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d2d2d2"/>
+      <stop offset="100%" stop-color="#9a9a9a"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="#ffffff"/>
+  <path d="M41 32c0 0 6.5-18 22-18s22 14.2 22 26.5C85 71.9 57 82 42 82" fill="none" stroke="url(#goldGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 22c0 0 18.5-1 20 18s-16 28-32 32" fill="none" stroke="url(#silverGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M59 18c4.5 0 8.5 4 8.5 8.5S63.5 35 59 35s-8.5-4-8.5-8.5S54.5 18 59 18z" fill="url(#silverGrad)"/>
+</svg>
