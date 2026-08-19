@@ -1,0 +1,17 @@
+{
+  "name": "jannat-bazar-shopping-mall",
+  "version": "1.0.0",
+  "description": "Jannat Bazar Shopping Mall — Malir's first modern shopping mall",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Build complete - static site'",
+    "lint": "echo 'No linter configured for vanilla HTML project'"
+  },
+  "keywords": [
+    "shopping-mall",
+    "jannat-bazar",
+    "malir"
+  ],
+  "author": "",
+  "license": "ISC"
+}
